@@ -1,3 +1,20 @@
 <resources>
-    <string name="app_name">DaftarBelanja</string>
+    <string name="app_name">Daftar Belanja</string>
+    <string name="list_kosong">Belum ada item belanja</string>
+    <string name="tambah_item">Tambah Item</string>
+    <string name="ubah_item">Ubah Item</string>
+    <string name="nama_item">Nama Item</string>
+    <string name="jumlah">Jumlah</string>
+    <string name="satuan">Satuan (kg, liter, buah, dll)</string>
+    <string name="kategori">Kategori (Sayur, Buah, Minuman, dll)</string>
+    <string name="simpan">Simpan</string>
+    <string name="kembali">Kembali</string>
+    <string name="hapus">Hapus item</string>
+    <string name="lainnya">Opsi lainnya</string>
+    <string name="pesan_hapus">Hapus item ini?</string>
+    <string name="tombol_hapus">Hapus</string>
+    <string name="tombol_batal">Batal</string>
+    <string name="grid">Tampilan grid</string>
+    <string name="list">Tampilan list</string>
+    <string name="invalid">Nama, jumlah, dan satuan tidak boleh kosong!</string>
 </resources>

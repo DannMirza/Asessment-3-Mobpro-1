@@ -13,6 +13,7 @@ navCompose = "2.9.7"
 ksp = "2.3.4"
 room = "2.8.4"
 datastorePreferences = "1.2.0"
+runtime = "1.11.1"
 
 
 [libraries]
@@ -36,6 +37,7 @@ androidx-navigation-compose = { group = "androidx.navigation", name = "navigatio
 androidx-room-runtime  = { group = "androidx.room", name = "room-runtime",  version.ref = "room" }
 androidx-room-compiler = { group = "androidx.room", name = "room-compiler", version.ref = "room" }
 androidx-datastore-preferences = { module = "androidx.datastore:datastore-preferences", version.ref = "datastorePreferences" }
+androidx-compose-runtime = { group = "androidx.compose.runtime", name = "runtime", version.ref = "runtime" }
 
 
 [plugins]

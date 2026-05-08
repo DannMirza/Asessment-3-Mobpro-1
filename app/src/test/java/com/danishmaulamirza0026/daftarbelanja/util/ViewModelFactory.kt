@@ -4,6 +4,7 @@ import android.content.Context
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.ViewModelProvider
 import com.danishmaulamirza0026.daftarbelanja.database.ItemBelanjaDb
+import com.danishmaulamirza0026.daftarbelanja.screen.MainViewModel
 import kotlin.jvm.java
 
 class ViewModelFactory(private val context: Context) : ViewModelProvider.Factory {
