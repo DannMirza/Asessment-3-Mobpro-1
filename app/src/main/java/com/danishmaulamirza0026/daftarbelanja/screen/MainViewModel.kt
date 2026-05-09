@@ -11,16 +11,15 @@ import kotlinx.coroutines.flow.stateIn
 import kotlinx.coroutines.launch
 
 class MainViewModel(private val dao: ItemBelanjaDao) : ViewModel() {
-
     val data: StateFlow<List<ItemBelanja>> = dao.getAllItem().stateIn(
         scope = viewModelScope,
         started = SharingStarted.WhileSubscribed(),
         initialValue = emptyList()
     )
-
     fun toggleBeli(item: ItemBelanja) {
         viewModelScope.launch(Dispatchers.IO) {
             dao.update(item.copy(sudahDibeli = !item.sudahDibeli))
         }
     }
+
 }

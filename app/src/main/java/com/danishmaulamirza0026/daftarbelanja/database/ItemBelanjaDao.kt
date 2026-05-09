@@ -9,6 +9,7 @@ import kotlinx.coroutines.flow.Flow
 
 @Dao
 interface ItemBelanjaDao {
+
     @Insert
     suspend fun insert(item: ItemBelanja)
 

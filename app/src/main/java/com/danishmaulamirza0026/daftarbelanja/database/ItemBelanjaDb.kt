@@ -7,8 +7,8 @@ import androidx.room.RoomDatabase
 import com.danishmaulamirza0026.daftarbelanja.model.ItemBelanja
 
 
-@Database(entities = [ ItemBelanja::class], version = 1, exportSchema = false)
-abstract class ItemBelanjaDb : RoomDatabase(){
+@Database(entities = [ItemBelanja::class], version = 1, exportSchema = false)
+abstract class ItemBelanjaDb : RoomDatabase() {
 
     abstract val dao: ItemBelanjaDao
 
@@ -16,19 +16,21 @@ abstract class ItemBelanjaDb : RoomDatabase(){
         @Volatile
         private var INSTANCE: ItemBelanjaDb? = null
 
-        fun getIntance(context: Context) : ItemBelanjaDb {
+        fun getInstance(context: Context): ItemBelanjaDb {
             synchronized(this) {
                 var instance = INSTANCE
                 if (instance == null) {
                     instance = Room.databaseBuilder(
                         context.applicationContext,
                         ItemBelanjaDb::class.java,
-                        "item_belanja_db"
+                        "belanja.db"
                     ).build()
                     INSTANCE = instance
                 }
                 return instance
             }
         }
+
+        fun getIntance(context: Context) {}
     }
 }

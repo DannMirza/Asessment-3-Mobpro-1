@@ -1,5 +1,6 @@
 package com.danishmaulamirza0026.daftarbelanja.screen
 
+import android.widget.Toast
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.material.icons.Icons
@@ -17,10 +18,8 @@ import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.viewmodel.compose.viewModel
 import androidx.navigation.NavController
-import androidx.navigation.NavHostController
 
 import com.danishmaulamirza0026.daftarbelanja.R
-import com.danishmaulamirza0026.daftarbelanja.util.ViewModelFactory
 
 
 @OptIn(ExperimentalMaterial3Api::class)
@@ -69,6 +68,9 @@ fun DetailScreen(navController: NavController, id: Long? = null) {
                 actions = {
                     IconButton(onClick = {
                         if (nama.isBlank() || jumlah.isBlank() || satuan.isBlank()) return@IconButton
+                        Toast.makeText(context,R.string.invalid, Toast.LENGTH_LONG).show()
+                        return@IconButton
+
                         if (id == null) {
                             viewModel.insert(nama, jumlah, satuan, kategori)
                         } else {

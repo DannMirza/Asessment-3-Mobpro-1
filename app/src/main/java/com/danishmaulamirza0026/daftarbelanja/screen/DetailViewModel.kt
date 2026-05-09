@@ -21,7 +21,14 @@ class DetailViewModel (private val dao: ItemBelanjaDao) : ViewModel() {
     }
 
     fun update(id: Long, nama: String, jumlah: String, satuan: String, kategori: String, sudahDibeli: Boolean) {
-        val item = ItemBelanja(id = id, nama = nama, jumlah = jumlah, satuan = satuan, kategori = kategori, sudahDibeli = sudahDibeli)
+        val item = ItemBelanja(
+            id = id,
+            nama = nama,
+            jumlah = jumlah,
+            satuan = satuan,
+            kategori = kategori,
+            sudahDibeli = sudahDibeli
+        )
         viewModelScope.launch(Dispatchers.IO) {
             dao.update(item)
         }

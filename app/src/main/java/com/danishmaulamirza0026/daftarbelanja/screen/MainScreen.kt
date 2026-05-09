@@ -1,5 +1,6 @@
 package com.danishmaulamirza0026.daftarbelanja.screen
 
+import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.lazy.LazyColumn
@@ -25,6 +26,7 @@ import androidx.navigation.NavHostController
 import com.danishmaulamirza0026.daftarbelanja.R
 import com.danishmaulamirza0026.daftarbelanja.model.ItemBelanja
 import com.danishmaulamirza0026.daftarbelanja.navigation.Screen
+import com.danishmaulamirza0026.daftarbelanja.util.SettingsDataStore
 import com.danishmaulamirza0026.daftarbelanja.util.ViewModelFactory
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
@@ -167,7 +169,7 @@ fun GridItem(item: ItemBelanja, onClick: () -> Unit, onToggleBeli: () -> Unit) {
         colors = CardDefaults.cardColors(
             containerColor = MaterialTheme.colorScheme.surface
         ),
-        border = androidx.compose.foundation.BorderStroke(1.dp, DividerDefaults.color)
+        border = BorderStroke(1.dp, DividerDefaults.color)
     ) {
         Column(modifier = Modifier.padding(8.dp), verticalArrangement = Arrangement.spacedBy(4.dp)) {
             Row(verticalAlignment = Alignment.CenterVertically) {
