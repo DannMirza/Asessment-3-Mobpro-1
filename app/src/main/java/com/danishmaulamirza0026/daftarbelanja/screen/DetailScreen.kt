@@ -20,6 +20,7 @@ import androidx.lifecycle.viewmodel.compose.viewModel
 import androidx.navigation.NavController
 
 import com.danishmaulamirza0026.daftarbelanja.R
+import com.danishmaulamirza0026.daftarbelanja.util.ViewModelFactory
 
 
 @OptIn(ExperimentalMaterial3Api::class)
@@ -67,9 +68,10 @@ fun DetailScreen(navController: NavController, id: Long? = null) {
                 ),
                 actions = {
                     IconButton(onClick = {
-                        if (nama.isBlank() || jumlah.isBlank() || satuan.isBlank()) return@IconButton
-                        Toast.makeText(context,R.string.invalid, Toast.LENGTH_LONG).show()
-                        return@IconButton
+                        if (nama.isBlank() || jumlah.isBlank() || satuan.isBlank()) {
+                            Toast.makeText(context,R.string.invalid, Toast.LENGTH_LONG).show()
+                            return@IconButton
+                        }
 
                         if (id == null) {
                             viewModel.insert(nama, jumlah, satuan, kategori)
