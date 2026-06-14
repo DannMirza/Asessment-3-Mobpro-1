@@ -10,7 +10,7 @@ import kotlinx.coroutines.flow.Flow
 @Dao
 interface ItemBelanjaDao {
 
-    @Insert
+    @Insert(onConflict = androidx.room.OnConflictStrategy.REPLACE)
     suspend fun insert(item: ItemBelanja)
 
     @Update
@@ -20,8 +20,17 @@ interface ItemBelanjaDao {
     fun getAllItem(): Flow<List<ItemBelanja>>
 
     @Query("SELECT * FROM item_belanja WHERE id = :id")
-    suspend fun getItemById(id: Long): ItemBelanja?
+    suspend fun getItemById(id: Int): ItemBelanja?
 
     @Query("DELETE FROM item_belanja WHERE id = :id")
-    suspend fun deleteById(id: Long)
+    suspend fun deleteById(id: Int)
+
+    @Insert(onConflict = androidx.room.OnConflictStrategy.REPLACE)
+    suspend fun insertAll(items: List<ItemBelanja>)
+
+    @Query("DELETE FROM item_belanja WHERE user_id = :userId")
+    suspend fun deleteByUserId(userId: String)
+
+    @Query("DELETE FROM item_belanja")
+    suspend fun deleteAll()
 }
