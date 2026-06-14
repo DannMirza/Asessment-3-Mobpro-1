@@ -7,7 +7,7 @@ import androidx.room.RoomDatabase
 import com.danishmaulamirza0026.daftarbelanja.model.ItemBelanja
 
 
-@Database(entities = [ItemBelanja::class], version = 1, exportSchema = false)
+@Database(entities = [ItemBelanja::class], version = 5, exportSchema = false)
 abstract class ItemBelanjaDb : RoomDatabase() {
 
     abstract val dao: ItemBelanjaDao
@@ -24,7 +24,9 @@ abstract class ItemBelanjaDb : RoomDatabase() {
                         context.applicationContext,
                         ItemBelanjaDb::class.java,
                         "belanja.db"
-                    ).build()
+                    )
+                    .fallbackToDestructiveMigration()
+                    .build()
                     INSTANCE = instance
                 }
                 return instance

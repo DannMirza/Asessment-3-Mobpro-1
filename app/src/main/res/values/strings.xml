@@ -3,10 +3,9 @@
     <string name="list_kosong">Belum ada item belanja</string>
     <string name="tambah_item">Tambah Item</string>
     <string name="ubah_item">Ubah Item</string>
-    <string name="nama_item">Nama Item</string>
-    <string name="jumlah">Jumlah</string>
-    <string name="satuan">Satuan (kg, liter, buah, dll)</string>
-    <string name="kategori">Kategori (Sayur, Buah, Minuman, dll)</string>
+    <string name="nama_barang">Nama Barang</string>
+    <string name="berat_barang">Berat Barang</string>
+    <string name="jumlah_barang">Jumlah Barang</string>
     <string name="simpan">Simpan</string>
     <string name="kembali">Kembali</string>
     <string name="hapus">Hapus item</string>
@@ -16,5 +15,12 @@
     <string name="tombol_batal">Batal</string>
     <string name="grid">Tampilan grid</string>
     <string name="list">Tampilan list</string>
-    <string name="invalid">Nama, jumlah, dan satuan tidak boleh kosong!</string>
+    <string name="invalid">Data belum diisi atau belum lengkap!</string>
+    <string name="try_again">Coba Lagi</string>
+    <string name="gagal_memuat">Gagal memuat data. Koneksi error.</string>
+    <string name="tambah_gambar">Tambah Gambar</string>
+    <string name="profil">Profil</string>
+    <string name="tutup">Tutup</string>
+    <string name="logout">Logout</string>
+    <string name="edit_item">Edit Item</string>
 </resources>
