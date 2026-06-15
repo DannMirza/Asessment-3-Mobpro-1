@@ -27,10 +27,6 @@ class DetailViewModel (private val dao: ItemBelanjaDao) : ViewModel() {
         errorMessage.value = null
     }
 
-    fun resetSuccess() {
-        isSuccess.value = false
-    }
-
     suspend fun getItem(id: Int): ItemBelanja? {
         return dao.getItemById(id)
     }
