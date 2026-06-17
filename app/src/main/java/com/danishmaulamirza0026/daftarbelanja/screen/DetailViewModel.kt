@@ -15,7 +15,11 @@ import okhttp3.MediaType.Companion.toMediaTypeOrNull
 import okhttp3.RequestBody
 import okhttp3.RequestBody.Companion.toRequestBody
 
-class DetailViewModel (private val dao: ItemBelanjaDao) : ViewModel() {
+import android.content.Context
+import java.io.File
+import java.io.FileOutputStream
+
+class DetailViewModel (private val dao: ItemBelanjaDao, private val context: Context) : ViewModel() {
 
     var errorMessage = MutableStateFlow<String?>(null)
         private set
@@ -25,6 +29,10 @@ class DetailViewModel (private val dao: ItemBelanjaDao) : ViewModel() {
 
     fun clearMessage() {
         errorMessage.value = null
+    }
+
+    fun resetSuccess() {
+        isSuccess.value = false
     }
 
     suspend fun getItem(id: Int): ItemBelanja? {
@@ -44,6 +52,18 @@ class DetailViewModel (private val dao: ItemBelanjaDao) : ViewModel() {
                     imageUrl = Api.getImageUrl(imageName)
                 } catch (e: Exception) {
                     Log.e("DetailViewModel", "Upload error", e)
+                    // Save offline
+                    try {
+                        val file = File(context.cacheDir, "img_${System.currentTimeMillis()}.jpg")
+                        val out = FileOutputStream(file)
+                        bitmap.compress(Bitmap.CompressFormat.JPEG, 80, out)
+                        out.flush()
+                        out.close()
+                        imageUrl = file.absolutePath
+                        errorMessage.value = "Anda sedang offline. Gambar disimpan di HP sementara."
+                    } catch (io: Exception) {
+                        Log.e("DetailViewModel", "Local save error", io)
+                    }
                 }
             }
             

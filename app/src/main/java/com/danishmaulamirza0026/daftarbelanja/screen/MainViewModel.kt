@@ -37,7 +37,7 @@ class MainViewModel(private val dao: ItemBelanjaDao) : ViewModel() {
                 dao.insertAll(result)
                 status.value = ApiStatus.SUCCESS
             } catch (e: Exception) {
-                errorMessage.value = "Failure: ${e.message}"
+                errorMessage.value = "Anda sedang offline. Menampilkan data tersimpan."
                 status.value = ApiStatus.FAILED
             }
         }
