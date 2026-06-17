@@ -26,7 +26,6 @@
     <string name="login_first">Silakan login terlebih dahulu!</string>
     <string name="berat_placeholder">misal: 1 kg</string>
     <string name="jumlah_placeholder">0</string>
-    <string name="gagal_upload">Gagal mengunggah foto. Silakan coba lagi.</string>
-    <string name="gagal_simpan">Gagal simpan: Data tidak valid atau server menolak permintaan.</string>
-    <string name="gagal_koneksi">Gagal simpan: Periksa koneksi internet Anda.</string>
+    <string name="jumlah_format">Jumlah: %1$d</string>
+    <string name="berat_format">Berat: %1$s</string>
 </resources>

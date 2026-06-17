@@ -136,17 +136,6 @@ fun MainScreen(navController: NavHostController) {
             ) {
                 CircularProgressIndicator()
             }
-        } else if (status == ApiStatus.FAILED && data.isEmpty()) {
-            Column(
-                modifier = Modifier.fillMaxSize(),
-                verticalArrangement = Arrangement.Center,
-                horizontalAlignment = Alignment.CenterHorizontally
-            ) {
-                Text(stringResource(R.string.gagal_memuat))
-                Button(onClick = { viewModel.retrieveData(user.email) }, modifier = Modifier.padding(top = 16.dp)) {
-                    Text(stringResource(R.string.try_again))
-                }
-            }
         } else {
             ScreenContent(showList, Modifier.padding(innerPadding), navController, viewModel, data)
         }

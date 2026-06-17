@@ -31,9 +31,7 @@ class DetailViewModel (private val dao: ItemBelanjaDao, private val context: Con
         errorMessage.value = null
     }
 
-    fun resetSuccess() {
-        isSuccess.value = false
-    }
+
 
     suspend fun getItem(id: Int): ItemBelanja? {
         return dao.getItemById(id)
@@ -52,7 +50,7 @@ class DetailViewModel (private val dao: ItemBelanjaDao, private val context: Con
                     imageUrl = Api.getImageUrl(imageName)
                 } catch (e: Exception) {
                     Log.e("DetailViewModel", "Upload error", e)
-                    // Save offline
+
                     try {
                         val file = File(context.cacheDir, "img_${System.currentTimeMillis()}.jpg")
                         val out = FileOutputStream(file)
@@ -89,11 +87,11 @@ class DetailViewModel (private val dao: ItemBelanjaDao, private val context: Con
                 
                 val response = Api.service.postItem(item = body)
                 if (response.isNotEmpty()) {
-                    // Update data lokal dengan ID resmi dari server jika diperlukan
+
                     dao.insertAll(response)
                 }
             } catch (e: Exception) {
-                Log.e("DetailViewModel", "Sync server error", e)
+                Log.e("DetailViewModel", "Sync servr error", e)
             }
         }
     }
