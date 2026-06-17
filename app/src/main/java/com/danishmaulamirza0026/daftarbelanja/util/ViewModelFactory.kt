@@ -15,7 +15,7 @@ class ViewModelFactory(private val context: Context) : ViewModelProvider.Factory
             modelClass.isAssignableFrom(MainViewModel::class.java) ->
                 MainViewModel(dao) as T
             modelClass.isAssignableFrom(DetailViewModel::class.java) ->
-                DetailViewModel(dao, context.applicationContext) as T
+                DetailViewModel(dao, context.applicationContext as android.app.Application) as T
             else -> throw IllegalArgumentException("Unknown ViewModel class")
 
         }

@@ -1,25 +1,29 @@
 package com.danishmaulamirza0026.daftarbelanja.screen
 
-import androidx.lifecycle.ViewModel
+import android.app.Application
+import android.graphics.Bitmap
+import android.util.Log
+import androidx.lifecycle.AndroidViewModel
 import androidx.lifecycle.viewModelScope
 import com.danishmaulamirza0026.daftarbelanja.database.ItemBelanjaDao
 import com.danishmaulamirza0026.daftarbelanja.model.ItemBelanja
-import kotlinx.coroutines.flow.MutableStateFlow
-import kotlinx.coroutines.Dispatchers
 import com.danishmaulamirza0026.daftarbelanja.network.Api
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.launch
-import android.graphics.Bitmap
-import android.util.Log
-import java.io.ByteArrayOutputStream
 import okhttp3.MediaType.Companion.toMediaTypeOrNull
 import okhttp3.RequestBody
 import okhttp3.RequestBody.Companion.toRequestBody
-
-import android.content.Context
+import java.io.ByteArrayOutputStream
 import java.io.File
 import java.io.FileOutputStream
 
-class DetailViewModel (private val dao: ItemBelanjaDao, private val context: Context) : ViewModel() {
+import android.annotation.SuppressLint
+
+@SuppressLint("StaticFieldLeak")
+class DetailViewModel (private val dao: ItemBelanjaDao, application: Application) : AndroidViewModel(application) {
+    
+    private val context = application.applicationContext
 
     var errorMessage = MutableStateFlow<String?>(null)
         private set

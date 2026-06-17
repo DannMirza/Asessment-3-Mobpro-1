@@ -12,7 +12,7 @@ import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Add
 import androidx.compose.material.icons.filled.AccountCircle
 import androidx.compose.material.icons.filled.GridView
-import androidx.compose.material.icons.filled.ViewList
+import androidx.compose.material.icons.automirrored.filled.ViewList
 import androidx.compose.material3.*
 import android.util.Log
 import androidx.compose.runtime.*
@@ -61,7 +61,7 @@ fun MainScreen(navController: NavHostController) {
 
     val userDataStore = UserDataStore(context)
     val user by userDataStore.userFlow.collectAsState(User())
-    var showProfilDialog by remember { mutableStateOf(false) }
+    val (showProfilDialog, setShowProfilDialog) = remember { mutableStateOf(false) }
 
     LaunchedEffect(user.email) {
         if (user.email.isNotEmpty()) {
@@ -84,7 +84,7 @@ fun MainScreen(navController: NavHostController) {
                         if (user.email.isEmpty()) {
                             CoroutineScope(Dispatchers.IO).launch { signIn(context, userDataStore) }
                         } else {
-                            showProfilDialog = true
+                            setShowProfilDialog(true)
                         }
                     }) {
                         Icon(
@@ -99,7 +99,7 @@ fun MainScreen(navController: NavHostController) {
                         }
                     }) {
                         Icon(
-                            imageVector = if (showList) Icons.Filled.GridView else Icons.Filled.ViewList,
+                            imageVector = if (showList) Icons.Filled.GridView else Icons.AutoMirrored.Filled.ViewList,
                             contentDescription = stringResource(
                                 if (showList) R.string.grid else R.string.list
                             ),
@@ -143,10 +143,10 @@ fun MainScreen(navController: NavHostController) {
         if (showProfilDialog) {
             ProfilDialog(
                 user = user,
-                onDismissRequest = { showProfilDialog = false },
+                onDismissRequest = { setShowProfilDialog(false) },
                 onConfirmation = {
                     CoroutineScope(Dispatchers.IO).launch { signOut(context, userDataStore) }
-                    showProfilDialog = false
+                    setShowProfilDialog(false)
                 }
             )
         }

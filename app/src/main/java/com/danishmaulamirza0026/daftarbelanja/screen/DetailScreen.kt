@@ -1,3 +1,4 @@
+@file:Suppress("DEPRECATION")
 package com.danishmaulamirza0026.daftarbelanja.screen
 
 import android.graphics.Bitmap
@@ -55,7 +56,7 @@ fun DetailScreen(navController: NavController, id: String? = null) {
     var sudahDibeli by remember { mutableStateOf(false) }
     var gambarUrl by remember { mutableStateOf<String?>(null) }
     var createdAt by remember { mutableStateOf<String?>(null) }
-    var showDialog by remember { mutableStateOf(false) }
+    val (showDialog, setShowDialog) = remember { mutableStateOf(false) }
 
     var bitmap: Bitmap? by remember { mutableStateOf(null) }
     val launcher = rememberLauncherForActivityResult(CropImageContract()) { result ->
@@ -159,7 +160,7 @@ fun DetailScreen(navController: NavController, id: String? = null) {
                         )
                     }
                     if (id != null) {
-                        DeleteAction(delete = { showDialog = true })
+                        DeleteAction(delete = { setShowDialog(true) })
                     }
                 }
             )
@@ -190,22 +191,11 @@ fun DetailScreen(navController: NavController, id: String? = null) {
             modifier = Modifier.padding(padding)
         )
         if (id != null && showDialog) {
-            AlertDialog(
-                onDismissRequest = { showDialog = false },
-                title = { Text(stringResource(R.string.hapus)) },
-                text = { Text(stringResource(R.string.pesan_hapus)) },
-                confirmButton = {
-                    TextButton(onClick = {
-                        showDialog = false
-                        id.toIntOrNull()?.let { viewModel.delete(it) }
-                    }) {
-                        Text(stringResource(R.string.tombol_hapus))
-                    }
-                },
-                dismissButton = {
-                    TextButton(onClick = { showDialog = false }) {
-                        Text(stringResource(R.string.tombol_batal))
-                    }
+            DisplayAlertDialog(
+                onDismissRequest = { setShowDialog(false) },
+                onConfirmation = {
+                    setShowDialog(false)
+                    id.toIntOrNull()?.let { viewModel.delete(it) }
                 }
             )
         }
