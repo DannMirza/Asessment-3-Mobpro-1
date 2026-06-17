@@ -11,7 +11,7 @@ import kotlinx.coroutines.flow.Flow
 interface ItemBelanjaDao {
 
     @Insert(onConflict = androidx.room.OnConflictStrategy.REPLACE)
-    suspend fun insert(item: ItemBelanja)
+    suspend fun insert(item: ItemBelanja): Long
 
     @Update
     suspend fun update(item: ItemBelanja)
@@ -28,9 +28,12 @@ interface ItemBelanjaDao {
     @Insert(onConflict = androidx.room.OnConflictStrategy.REPLACE)
     suspend fun insertAll(items: List<ItemBelanja>)
 
-    @Query("DELETE FROM item_belanja WHERE user_id = :userId")
-    suspend fun deleteByUserId(userId: String)
+    @Query("DELETE FROM item_belanja WHERE user_id = :userId AND is_synced = 1")
+    suspend fun deleteSyncedByUserId(userId: String)
 
     @Query("DELETE FROM item_belanja")
     suspend fun deleteAll()
+
+    @Query("SELECT * FROM item_belanja WHERE is_synced = 0")
+    suspend fun getUnsyncedItems(): List<ItemBelanja>
 }

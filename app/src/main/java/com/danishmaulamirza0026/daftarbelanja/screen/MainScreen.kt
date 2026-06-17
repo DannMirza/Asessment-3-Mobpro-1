@@ -60,10 +60,11 @@ fun MainScreen(navController: NavHostController) {
     val showList by dataStore.layoutFlow.collectAsState(true)
 
     val userDataStore = UserDataStore(context)
-    val user by userDataStore.userFlow.collectAsState(User())
+    val user by userDataStore.userFlow.collectAsState(User("LOADING", "LOADING", "LOADING"))
     val (showProfilDialog, setShowProfilDialog) = remember { mutableStateOf(false) }
 
     LaunchedEffect(user.email) {
+        if (user.email == "LOADING") return@LaunchedEffect
         if (user.email.isNotEmpty()) {
             viewModel.retrieveData(user.email)
         } else {

@@ -12,6 +12,9 @@ import kotlinx.coroutines.flow.stateIn
 import kotlinx.coroutines.launch
 import com.danishmaulamirza0026.daftarbelanja.network.Api
 import com.danishmaulamirza0026.daftarbelanja.network.ApiStatus
+import okhttp3.MediaType.Companion.toMediaTypeOrNull
+import okhttp3.RequestBody.Companion.asRequestBody
+import java.io.File
 
 class MainViewModel(private val dao: ItemBelanjaDao) : ViewModel() {
     val data: StateFlow<List<ItemBelanja>> = dao.getAllItem().stateIn(
@@ -30,10 +33,10 @@ class MainViewModel(private val dao: ItemBelanjaDao) : ViewModel() {
         viewModelScope.launch(Dispatchers.IO) {
             status.value = ApiStatus.LOADING
             try {
+                syncUnsavedItems()
+
                 val result = Api.service.getItems(userId = "eq.$userId")
-                // PENTING: Bersihkan data lokal dan ganti dengan data segar dari server
-                // Ini memastikan ID barang di HP sama dengan ID di Server (mencegah data hilang saat diklik)
-                dao.deleteByUserId(userId)
+                dao.deleteSyncedByUserId(userId)
                 dao.insertAll(result)
                 status.value = ApiStatus.SUCCESS
             } catch (_: Exception) {
@@ -65,6 +68,48 @@ class MainViewModel(private val dao: ItemBelanjaDao) : ViewModel() {
     fun hapusSemua() {
         viewModelScope.launch(Dispatchers.IO) {
             dao.deleteAll()
+        }
+    }
+
+    private suspend fun syncUnsavedItems() {
+        try {
+            val unsynced = dao.getUnsyncedItems()
+            for (item in unsynced) {
+                var finalImageUrl = item.gambarUrl
+                
+                if (finalImageUrl != null && !finalImageUrl.startsWith("http")) {
+                    try {
+                        val file = File(finalImageUrl)
+                        if (file.exists()) {
+                            val requestBody = file.asRequestBody("image/jpeg".toMediaTypeOrNull())
+                            val imageName = "img_${System.currentTimeMillis()}.jpg"
+                            Api.service.uploadImage(imageName = imageName, file = requestBody)
+                            finalImageUrl = Api.getImageUrl(imageName)
+                        }
+                    } catch (_: Exception) {
+                        continue
+                    }
+                }
+
+                val body = mutableMapOf<String, Any>(
+                    "user_id" to item.userId,
+                    "nama" to item.nama,
+                    "deskripsi" to item.deskripsi,
+                    "harga" to item.harga,
+                    "sudah_dibeli" to item.sudahDibeli
+                )
+                if (finalImageUrl != null) body["gambar_url"] = finalImageUrl
+                if (item.createdAt != null) body["created_at"] = item.createdAt
+
+                if (item.createdAt == null) {
+                    Api.service.postItem(item = body)
+                } else {
+                    Api.service.updateItem(id = "eq.${item.id}", item = body)
+                }
+                
+                dao.update(item.copy(isSynced = true, gambarUrl = finalImageUrl))
+            }
+        } catch (_: Exception) {
         }
     }
 }

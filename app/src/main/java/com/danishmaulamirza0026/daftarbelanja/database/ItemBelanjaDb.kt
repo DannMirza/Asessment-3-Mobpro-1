@@ -7,7 +7,10 @@ import androidx.room.RoomDatabase
 import com.danishmaulamirza0026.daftarbelanja.model.ItemBelanja
 
 
-@Database(entities = [ItemBelanja::class], version = 5, exportSchema = false)
+import androidx.room.migration.Migration
+import androidx.sqlite.db.SupportSQLiteDatabase
+
+@Database(entities = [ItemBelanja::class], version = 6, exportSchema = false)
 abstract class ItemBelanjaDb : RoomDatabase() {
 
     abstract val dao: ItemBelanjaDao
@@ -15,6 +18,12 @@ abstract class ItemBelanjaDb : RoomDatabase() {
     companion object {
         @Volatile
         private var INSTANCE: ItemBelanjaDb? = null
+
+        val MIGRATION_5_6 = object : Migration(5, 6) {
+            override fun migrate(db: SupportSQLiteDatabase) {
+                db.execSQL("ALTER TABLE item_belanja ADD COLUMN is_synced INTEGER NOT NULL DEFAULT 1")
+            }
+        }
 
         fun getInstance(context: Context): ItemBelanjaDb {
             synchronized(this) {
@@ -25,14 +34,13 @@ abstract class ItemBelanjaDb : RoomDatabase() {
                         ItemBelanjaDb::class.java,
                         "belanja.db"
                     )
-                    .fallbackToDestructiveMigration()
+                    .addMigrations(MIGRATION_5_6)
+                    .fallbackToDestructiveMigration(dropAllTables = false)
                     .build()
                     INSTANCE = instance
                 }
                 return instance
             }
         }
-
-        fun getIntance(context: Context) {}
     }
 }

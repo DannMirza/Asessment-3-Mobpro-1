@@ -47,7 +47,7 @@ fun DetailScreen(navController: NavController, id: String? = null) {
     val viewModel: DetailViewModel = viewModel(factory = factory)
 
     val userDataStore = UserDataStore(context)
-    val user by userDataStore.userFlow.collectAsState(User())
+    val user by userDataStore.userFlow.collectAsState(User("LOADING", "LOADING", "LOADING"))
 
     var userId by remember { mutableStateOf("") }
     var nama by remember { mutableStateOf("") }
@@ -89,7 +89,7 @@ fun DetailScreen(navController: NavController, id: String? = null) {
     }
 
     LaunchedEffect(user) {
-        if (id == null && user.email.isNotEmpty()) {
+        if (id == null && user.email.isNotEmpty() && user.email != "LOADING") {
             userId = user.email
         }
     }
